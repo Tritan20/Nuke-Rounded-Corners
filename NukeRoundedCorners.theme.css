@@ -1,0 +1,125 @@
+/**
+ * @name NukeRoundedCorners
+ * @version 1
+ * @author Tritan20
+ * @source https://github.com/Tritan20/Nuke-Rounded-Corners
+ * @website https://github.com/Tritan20/Nuke-Rounded-Corners
+ * @description Nukes modern child-friendly corners.
+ */
+
+/* ----------------------------------------------------------
+   BASELINE: UNROUND EVERYTHING
+-----------------------------------------------------------*/
+
+*,
+*::before,
+*::after {
+    border-radius: 0 !important;
+}
+
+
+/* ----------------------------------------------------------
+   AVATARS — KEEP CIRCULAR
+-----------------------------------------------------------*/
+
+img[class*="Avatar"],
+img[class*="avatar"],
+[class*="avatar"] img,
+[class*="Avatar"] img, 
+[class*="avatar"],
+[class*="Avatar"] {
+    border-radius: 50% !important;
+    mask: none !important;
+}
+
+/* Avatar masks */
+[class*="avatar"] .mask,
+[class*="Avatar"] .mask {
+    border-radius: 50% !important;
+    mask: none !important;
+}
+
+
+/* ----------------------------------------------------------
+   STATUS DOTS — KEEP CIRCULAR, BUT DON'T BREAK TYPING
+-----------------------------------------------------------*/
+
+/* Correct status indicators only */
+[class*="status"] svg,
+[class*="Status"] svg {
+    border-radius: 50% !important;
+    mask: none !important;
+}
+
+/* Typing indicator (the “three dots”) — RESTORE ORIGINAL SHAPE */
+[class*="typing"] *,
+[class*="Typing"] * {
+    border-radius: 0 !important;
+    mask: none !important;
+}
+
+/* Status-color shapes inside SVG */
+[class*="status"] rect,
+[class*="Status"] rect {
+    rx: 50% !important;
+}
+
+/* ----------------------------------------------------------
+   NOTIFICATION PINGS — RESTORE ORIGINAL ROUNDNESS
+-----------------------------------------------------------*/
+
+[class*="badge"],
+[class*="Badge"],
+[class*="numberBadge"] {
+    border-radius: 999px !important; /* pill-shape or circle as intended */
+}
+
+
+/* ----------------------------------------------------------
+   WINDOW BUTTONS — RESTORE SQUARE SHAPE
+-----------------------------------------------------------*/
+
+[class*="winButton"],
+[class*="windowButton"],
+[class*="titleBar"] button {
+    border-radius: 0 !important;
+}
+
+/* ---------------------------
+   TRUE CIRCULAR SERVER ICONS
+   for wrapper__6e9f8 (Vencord)
+   ---------------------------*/
+
+/* Outer clickable hitbox */
+.wrapper__6e9f8 {
+    border-radius: 50% !important;
+    overflow: visible !important;
+    mask: none !important;
+}
+
+/* The actual icon inside the wrapper */
+.wrapper__6e9f8 img,
+.wrapper__6e9f8 svg,
+.wrapper__6e9f8 foreignObject,
+.cc5dd25190031396-wrapper,
+._6e9f8dce4cc18de3-wrapper,
+.wrapper__6e9f8 foreignObject > img {
+    border-radius: 50% !important;
+    mask: none !important;
+}
+
+/* Hover and selected states */
+.wrapper__6e9f8:hover,
+.wrapper__6e9f8[aria-selected="true"],
+.wrapper__6e9f8[aria-pressed="true"] {
+    border-radius: 50% !important;
+}
+
+/* Folder icons (Discord uses two variants) */
+.folderIconWrapper__ , 
+.expandedFolderIconWrapper__ ,
+.folderIconWrapper__ img,
+.expandedFolderIconWrapper__ img {
+    border-radius: 50% !important;
+    mask: none !important;
+}
